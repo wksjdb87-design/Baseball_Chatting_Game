@@ -97,6 +97,11 @@ bool ABCGGameModeBase::IsGuessNumberString(const FString& InNumberString)
 			break;
 		}
 		
+		if (UniqueDigits.Num() != 3)
+		{
+			break;
+		}
+		
 		bCanPlay = true;
 		
 	} while (false);
@@ -141,11 +146,11 @@ void ABCGGameModeBase::PrintChatMessageString(ABCGPlayerController* InChattingPl
 	const FString& InChatMessageString)
 {
 	FString ChatMessageString = InChatMessageString;
-	int Index = InChatMessageString.Len() - 3;
-	FString GuessNumberString = InChatMessageString.RightChop(Index);
-	if (IsGuessNumberString(GuessNumberString) == true)
+	// int Index = InChatMessageString.Len() - 3;
+	// FString GuessNumberString = InChatMessageString.RightChop(Index);
+	if (IsGuessNumberString(ChatMessageString) == true)
 	{
-		FString JudgeResultString = JudgeResult(SecretNumberString, GuessNumberString);
+		FString JudgeResultString = JudgeResult(SecretNumberString, ChatMessageString);
 		
 		IncreaseGuessCount(InChattingPlayerController);
 		
@@ -158,7 +163,7 @@ void ABCGGameModeBase::PrintChatMessageString(ABCGPlayerController* InChattingPl
 				UE_LOG(LogTemp, Warning, TEXT("%d"), PlayerState->CurrentGuessCount);
 				if (IsValid(PlayerState) == true)
 				{
-					FString CombineMessageString = PlayerState->GetPlayerInfoString()+ InChatMessageString + TEXT(" -> ") + JudgeResultString;
+					FString CombineMessageString = PlayerState->GetPlayerInfoString() + InChatMessageString + TEXT(" -> ") + JudgeResultString;
 					BCGPlayerController->ClientRPCPrintChatMessageString(CombineMessageString);
 				}
 			}
@@ -178,8 +183,8 @@ void ABCGGameModeBase::PrintChatMessageString(ABCGPlayerController* InChattingPl
 				ABCGPlayerState* PlayerState = InChattingPlayerController->GetPlayerState<ABCGPlayerState>();
 				if (IsValid(PlayerState) == true)
 				{
-					FString CombineMessageString = PlayerState->GetPlayerInfoString()+ InChatMessageString;
-					BCGPlayerController->ClientRPCPrintChatMessageString(CombineMessageString);
+					// FString CombineMessageString = PlayerState->GetPlayerInfoString()+ InChatMessageString;
+					BCGPlayerController->ClientRPCPrintChatMessageString(TEXT("중복되지 않는 3자리 숫자만을 입력해주세요"));
 				}
 			}
 		}
