@@ -205,6 +205,7 @@ void ABCGGameModeBase::IncreaseGuessCount(ABCGPlayerController* InChattingPlayer
 void ABCGGameModeBase::ResetGame()
 {
 	SecretNumberString = GenerateSecretNumber();
+	UE_LOG(LogTemp, Error, TEXT("%s"), *SecretNumberString);
 	
 	for (const auto& BCGPlayerController : AllPlayerControllers)
 	{

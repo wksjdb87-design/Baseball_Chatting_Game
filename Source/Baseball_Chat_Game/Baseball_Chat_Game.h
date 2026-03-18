@@ -53,7 +53,7 @@ public:
 		return NetModeString;
 	}
 	
-	// InActor의 LocalRole과 RemoteRole을 확인 후 문자열로 반환한다
+	// 현재 실행 환경을 기준으로 Actor의 LocalRole과 RemoteRole을 문자열로 반환한다
 	static FString GetRoleString(const AActor* InActor)
 	{
 		FString RoleString = TEXT("None");
